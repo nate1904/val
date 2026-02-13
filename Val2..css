@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css?family=Poor+Story');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poor Story', cursive;
+  background: #bdffbd;
+  margin: 0;
+  padding: 0;
+  /* remove flex so the wrapper scrolls normally */
+}
+
+.wrapper {
+  max-width: 900px;           /* limit overall width */
+  margin: 50px auto;           /* top/bottom margin and center horizontally */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.polaroid {
+  background: #fff;
+  padding: 1rem;
+  box-shadow: 0 0.2rem 1.2rem rgba(0,0,0,0.2);
+  position: relative;          /* needed for :before pseudo */
+}
+
+.polaroid > img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.caption {
+  font-size: 1.2rem;
+  text-align: center;
+  line-height: 1.5em;
+}
+
+.item {
+  width: 30%;
+  margin-top: 2rem;
+  filter: grayscale(100%);
+  transition: all 0.35s;
+}
+
+.item:nth-of-type(4n+1) { transform: scale(0.8) rotate(5deg); }
+.item:nth-of-type(4n+2) { transform: scale(0.8) rotate(-5deg); }
+.item:nth-of-type(4n+3) { transform: scale(0.8) rotate(-3deg); }
+.item:nth-of-type(4n+4) { transform: scale(0.8) rotate(3deg); }
+
+.item:hover {
+  filter: none;
+  transform: scale(1) rotate(0deg) !important;
+}
+
+.item .polaroid:before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  transition: all 0.35s;
+}
+
+.item:hover .polaroid:before {
+  transform: rotate(0deg);
+  height: 90%;
+  width: 90%;
+  bottom: 0;
+  right: 5%;
+  box-shadow: 0 1rem 3rem rgba(0,0,0,0.2);
+}

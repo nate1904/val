@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Choose Me</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Poor+Story" rel="stylesheet">
+
+    <style>
+        /* Basic reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poor Story', cursive;
+            background-color: #FFB6C1;
+            overflow-x: hidden;
+        }
+
+        /* Hearts falling animation */
+        .snowflakes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .snowflake {
+            position: absolute;
+            animation: fall 10s linear infinite;
+        }
+
+        .snowflake img {
+            width: 25px;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-50px) translateX(0); opacity: 1; }
+            100% { transform: translateY(110vh) translateX(20px); opacity: 0.7; }
+        }
+
+        /* Heading */
+        h1 {
+            text-align: center;
+            margin: 60px 0 30px 0;
+            font-size: 2.5rem;
+            z-index: 20;
+            position: relative;
+        }
+
+        /* Wrapper for gallery */
+        .wrapper {
+            max-width: 900px;
+            margin: 50px auto 100px auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            z-index: 5;
+            position: relative;
+            transition: all 1s ease;
+        }
+
+        .polaroid {
+            background: #fff;
+            padding: 1rem;
+            box-shadow: 0 0.2rem 1.2rem rgba(0,0,0,0.2);
+            position: relative;
+            transition: transform 1s ease;
+        }
+
+        .polaroid > img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .caption {
+            font-size: 1.2rem;
+            text-align: center;
+            line-height: 1.5em;
+            margin-top: 0.5rem;
+        }
+
+        .item {
+            width: 30%;
+            margin-top: 2rem;
+            filter: grayscale(100%);
+            transition: transform 1s ease, filter 0.35s ease;
+        }
+
+        .item:nth-of-type(4n+1) { transform: scale(0.8) rotate(5deg); }
+        .item:nth-of-type(4n+2) { transform: scale(0.8) rotate(-5deg); }
+        .item:nth-of-type(4n+3) { transform: scale(0.8) rotate(-3deg); }
+        .item:nth-of-type(4n+4) { transform: scale(0.8) rotate(3deg); }
+
+        .item:hover {
+            filter: none;
+            transform: scale(1) rotate(0deg) !important;
+        }
+
+        .item .polaroid:before {
+            content: '';
+            position: absolute;
+            z-index: -1;
+            transition: all 0.35s;
+        }
+
+        .item:hover .polaroid:before {
+            transform: rotate(0deg);
+            height: 90%;
+            width: 90%;
+            bottom: 0;
+            right: 5%;
+            box-shadow: 0 1rem 3rem rgba(0,0,0,0.2);
+        }
+
+        /* Bottom-right button */
+        #showLetterBtn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            font-size: 1.2rem;
+            background: #fff;
+            border: 2px solid #FF69B4;
+            border-radius: 10px;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.2s ease;
+        }
+        #showLetterBtn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Letter container */
+        .letter-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 80%;
+            max-width: 600px;
+            height: 70%;
+            background: #fff8dc;
+            border: 2px solid #d4a373;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            overflow-y: auto;
+            transition: transform 0.8s ease;
+            z-index: 999;
+        }
+
+        .letter-container.show {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .letter-container h2 {
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .letter-container p {
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Heading -->
+    <h1>Hi bebe, Happy Valentines</h1>
+
+    <!-- Falling hearts -->
+    <div class="snowflakes">
+        <div class="snowflake"><img src="heart.png" alt="heart"></div>
+        <div class="snowflake"><img src="heart.png" alt="heart"></div>
+        <div class="snowflake"><img src="heart.png" alt="heart"></div>
+        <div class="snowflake"><img src="heart.png" alt="heart"></div>
+        <div class="snowflake"><img src="heart.png" alt="heart"></div>
+        <div class="snowflake"><img src="heart.png" alt="heart"></div>
+        <div class="snowflake"><img src="heart.png" alt="heart"></div>
+        <div class="snowflake"><img src="heart.png" alt="heart"></div>
+        <div class="snowflake"><img src="heart.png" alt="heart"></div>
+        <div class="snowflake"><img src="heart.png" alt="heart"></div>
+    </div>
+
+    <!-- Audio -->
+    <audio id="bg-music" autoplay loop muted>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+    <script>
+        document.body.addEventListener('click', function() {
+            var audio = document.getElementById('bg-music');
+            audio.muted = false; 
+            audio.play();
+        });
+    </script>
+
+    <!-- Polaroid Gallery -->
+    <div class="wrapper">
+        <div class="item">
+            <div class="polaroid">
+                <img src="pic2.jpeg" alt="London">
+                <div class="caption">Zipline Date</div>
+            </div>
+        </div>
+        <div class="item">
+            <div class="polaroid">
+                <img src="pic3.jpeg" alt="Love Ballons">
+                <div class="caption">21st Bday</div>
+            </div>
+        </div>
+        <div class="item">
+            <div class="polaroid">
+                <img src="pic1.jpeg" alt="Vintage">
+                <div class="caption">I miss you soo much <33</div>
+            </div>
+        </div>
+        <div class="item">
+            <div class="polaroid">
+                <img src="pic5.jpeg" alt="Summer Day">
+                <div class="caption">Shalla date</div>
+            </div>
+        </div>
+        <div class="item">
+            <div class="polaroid">
+                <img src="pic4.jpeg" alt="Art">
+                <div class="caption">Art</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Button to show/hide letter -->
+    <button id="showLetterBtn">Open Letter</button>
+
+    <!-- Letter container -->
+    <div class="letter-container" id="letterContainer">
+        <h2>Dear Bebe,</h2>
+        <p>
+            Hi Bebe, Happy Valentine's Day! I wanted to tell you how much you mean to me. 
+            I hope you enjoy this small collection of memories. Each photo represents a special moment we've shared. Mga panahon
+            na masaya tayong nag e-explore.
+        </p>
+        <p>
+            naalala mo yung nag zipline tayo? Parehas pa tayong first time noon HAHAHAHA, Kahit alam kong kapos ako that time I made it happen kasi
+            I really want to make you the happiest you can be. Ops pigilan na kita at baka topakin hormones mo po bebe. Mahal kita I did have something for me left that
+            time pero I still want to make every adventure we go is memorable. Remember your 21st birthday it was actually meeting mama, kung dati mala stalker na galwang para lang masilayan ko kayo sa simbhan noon eto na kahit di ako nagsasabi imbitado ako sa mga ganap nyo po. I feel blessed lalo na sa part na I am noticed by your family. Doon popalang panalo na ako I don''t seek for anyone's attention but your and your family na. I can't really remember when did you take the photo pero I'm glad that it was taken bebe. It holds a special place in my heart that makes me feel safe and treaasured. Our first big time restaurant botejyu talaga naman aba HAHAHAHAHAHA first time ko den kumain ng hilaw na fesh and yes to my expectations I loved it lalo na kasama kita. One of the saddest memories talaga is nung umalis ka para mag bakasyon like you were there for a month pero di naman sa pinag babawal pero I really am missing you so much.Kahit na ba na nag date tayo sa dales eh miss ngani kita mwehheheehhe pero mas Lalo na po sa ojt ko ngayon. Anyways bebe,
+        </p>
+        <p>
+            I love you always, and I hope this letter reminds you how special you are to me.
+        </p>
+        <p style="text-align: right;">❤️ Your Bebe, Teno</p>
+    </div>
+
+    <script>
+        // Snowflake randomization
+        const snowflakes = document.querySelectorAll('.snowflake');
+        snowflakes.forEach(snow => {
+            snow.style.left = Math.random() * 100 + 'vw'; // random horizontal position
+            snow.style.animationDuration = 5 + Math.random() * 10 + 's'; // random speed
+        });
+
+        // Letter button toggle functionality
+        const btn = document.getElementById('showLetterBtn');
+        const wrapper = document.querySelector('.wrapper');
+        const letter = document.getElementById('letterContainer');
+        const items = document.querySelectorAll('.item');
+
+        let letterOpen = false;
+
+        btn.addEventListener('click', () => {
+            if (!letterOpen) {
+                // Scatter polaroids randomly
+                items.forEach(item => {
+                    const x = (Math.random() - 0.5) * 2000; // random horizontal
+                    const y = (Math.random() - 0.5) * 2000; // random vertical
+                    const rotate = (Math.random() - 0.5) * 720; // random rotation
+                    item.style.transform = `translate(${x}px, ${y}px) rotate(${rotate}deg)`;
+                    item.style.filter = 'grayscale(100%)';
+                });
+
+                letter.classList.add('show');
+                btn.textContent = 'Close Letter';
+                letterOpen = true;
+            } else {
+                // Reset polaroids to original positions
+                items.forEach((item, index) => {
+                    let baseRotate = 0;
+                    if (index % 4 === 0) baseRotate = 5;
+                    if (index % 4 === 1) baseRotate = -5;
+                    if (index % 4 === 2) baseRotate = -3;
+                    if (index % 4 === 3) baseRotate = 3;
+                    item.style.transform = `scale(0.8) rotate(${baseRotate}deg)`;
+                    item.style.filter = 'grayscale(100%)';
+                });
+
+                letter.classList.remove('show');
+                btn.textContent = 'Open Letter';
+                letterOpen = false;
+            }
+        });
+    </script>
+</body>
+</html>
